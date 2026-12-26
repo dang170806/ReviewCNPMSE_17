@@ -154,7 +154,11 @@ export function ContractDetailView({
                   contract.status === "UPCOMING"
                     ? `Bắt đầu sau ${daysToStart} ngày`
                     : contract.status === "ACTIVE"
-                      ? `Còn ${Math.max(0, daysLeft)} ngày`
+                      ? daysLeft < 0
+                        ? `Đã quá hạn ${Math.abs(daysLeft)} ngày`
+                        : daysLeft === 0
+                          ? "Hết hạn hôm nay"
+                          : `Còn ${daysLeft} ngày`
                       : undefined
                 }
               />

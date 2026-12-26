@@ -38,7 +38,7 @@ export function ExpiringBadge({ daysLeft, className }: { daysLeft: number; class
         className,
       )}
     >
-      {daysLeft <= 0 ? "Hết hạn hôm nay" : `Còn ${daysLeft} ngày`}
+      {daysLeft < 0 ? `Quá hạn ${Math.abs(daysLeft)} ngày` : daysLeft === 0 ? "Hết hạn hôm nay" : `Còn ${daysLeft} ngày`}
     </Badge>
   )
 }

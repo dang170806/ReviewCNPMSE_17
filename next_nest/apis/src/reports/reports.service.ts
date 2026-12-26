@@ -197,7 +197,13 @@ export class ReportsService {
               count(*) filter (where r.is_under_maintenance) as maintenance,
               (select count(*) from public.contract_occupants co join public.contracts c on c.id = co.contract_id
                 where c.ended_on is null and c.start_date <= $1::date
-                  and co.move_in_date <= $1::date and (co.move_out_date is null or co.move_out_date > $1::date)) as occupants
+                  and co.move_in_date <= $1::date and (co.move_out_date is null or co.move_out_date > $1::date)
+                  and c.id = (
+                    select c2.id from public.contracts c2
+                     where c2.room_id = c.room_id and c2.ended_on is null and c2.start_date <= $1::date
+                     order by c2.start_date desc
+                     limit 1
+                  )) as occupants
          from public.rooms r`,
       [today],
     );
