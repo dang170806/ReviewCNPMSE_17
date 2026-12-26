@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 const STATUS_STYLES: Record<ContractDisplayStatus, string> = {
   ACTIVE: "border-primary/20 bg-secondary text-primary",
   UPCOMING: "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/15 dark:text-sky-200",
+  EXPIRED: "border-destructive/20 bg-destructive/10 text-destructive",
   ENDED: "border-border bg-muted text-muted-foreground",
   CANCELLED: "border-destructive/20 bg-destructive/10 text-destructive",
 }

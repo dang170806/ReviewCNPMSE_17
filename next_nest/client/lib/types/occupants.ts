@@ -4,7 +4,7 @@ import type { Role } from "@/lib/types/auth"
 
 export type Gender = "MALE" | "FEMALE" | "OTHER"
 export type ResidenceRegistrationStatus = "NOT_REGISTERED" | "REGISTERED"
-export type ContractStatus = "UPCOMING" | "ACTIVE" | "ENDED"
+export type ContractStatus = "UPCOMING" | "ACTIVE" | "EXPIRED" | "ENDED"
 
 /** Với MANAGER. */
 export type OccupantFullSummary = {
@@ -99,6 +99,7 @@ export const RESIDENCE_STATUS_LABELS: Record<ResidenceRegistrationStatus, string
 export const CONTRACT_STATUS_LABELS: Record<ContractStatus, string> = {
   UPCOMING: "Sắp hiệu lực",
   ACTIVE: "Đang hiệu lực",
+  EXPIRED: "Quá hạn",
   ENDED: "Đã kết thúc",
 }
 

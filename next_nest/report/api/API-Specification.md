@@ -352,7 +352,7 @@ Một tài khoản nhân viên có thể có **nhiều vai trò**; quyền là *
 | `Role` | `SYSTEM_ADMIN`, `OWNER`, `MANAGER`, `ACCOUNTANT`, `TENANT` | Mục 2.6 |
 | `UserStatus` | `ACTIVE`, `READ_ONLY`, `LOCKED` | Hoạt động; chỉ đọc (người thuê, 30 ngày sau khi hợp đồng kết thúc); bị khóa |
 | `RoomStatus` | `VACANT`, `OCCUPIED`, `MAINTENANCE` | Trống, đang thuê, bảo trì. `VACANT`/`OCCUPIED` **suy ra** từ hợp đồng: phòng chỉ `OCCUPIED` **từ ngày bắt đầu** của hợp đồng; chỉ `MAINTENANCE` do QL đặt |
-| `ContractStatus` | `UPCOMING`, `ACTIVE`, `ENDED` | Chưa đến ngày bắt đầu; hiệu lực; đã kết thúc. `UPCOMING`/`ACTIVE` **tính khi đọc** theo `startDate`. `ENDED` có `endedOn` trước `startDate` là hủy trước khi vào ở: giao diện hiển thị "Đã hủy", hợp đồng không chiếm thời gian nào của phòng |
+| `ContractStatus` | `UPCOMING`, `ACTIVE`, `EXPIRED`, `ENDED` | Chưa đến ngày bắt đầu; đang trong thời hạn; đã qua `endDate` nhưng chưa có `endedOn`; đã kết thúc. `UPCOMING`/`ACTIVE`/`EXPIRED` **tính khi đọc**. `ENDED` có `endedOn` trước `startDate` là hủy trước khi vào ở: giao diện hiển thị "Đã hủy", hợp đồng không chiếm thời gian nào của phòng |
 | `Gender` | `MALE`, `FEMALE`, `OTHER` | Giới tính |
 | `ResidenceRegistrationStatus` | `NOT_REGISTERED`, `REGISTERED` | Chưa / đã khai báo tạm trú |
 | `CalculationMethod` | `CONTRACT_RENT`, `METER`, `PER_PERSON`, `PER_ROOM`, `PER_VEHICLE`, `MANUAL` | Theo hợp đồng; theo chỉ số; theo người; theo phòng; theo xe; nhập tay |

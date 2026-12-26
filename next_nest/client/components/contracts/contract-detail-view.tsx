@@ -114,7 +114,7 @@ export function ContractDetailView({
 }) {
   const today = todayIsoDate()
   const daysLeft = daysUntil(contract.endDate, today)
-  const expiringSoon = contract.status === "ACTIVE" && daysLeft <= EXPIRING_SOON_DAYS
+  const expiringSoon = (contract.status === "ACTIVE" && daysLeft <= EXPIRING_SOON_DAYS) || contract.status === "EXPIRED"
   const daysToStart = daysUntil(contract.startDate, today)
   const rentChanged = contract.currentMonthlyRent !== contract.monthlyRent
   const occupants = contract.occupants
@@ -153,7 +153,7 @@ export function ContractDetailView({
                 hint={
                   contract.status === "UPCOMING"
                     ? `Bắt đầu sau ${daysToStart} ngày`
-                    : contract.status === "ACTIVE"
+                    : contract.status === "ACTIVE" || contract.status === "EXPIRED"
                       ? daysLeft < 0
                         ? `Đã quá hạn ${Math.abs(daysLeft)} ngày`
                         : daysLeft === 0

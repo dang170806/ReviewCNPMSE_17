@@ -44,7 +44,7 @@ export class TenantPortalService {
     }>(
       this.dataSource.manager,
       `select r.code, r.floor, r.area_m2, c.id, c.start_date, c.end_date, c.monthly_rent, c.deposit,
-              case when c.ended_on is not null then 'ENDED' when c.start_date > $2::date then 'UPCOMING' else 'ACTIVE' end as status
+              case when c.ended_on is not null then 'ENDED' when c.start_date > $2::date then 'UPCOMING' when c.end_date < $2::date then 'EXPIRED' else 'ACTIVE' end as status
          from public.contracts c join public.rooms r on r.id = c.room_id
         where c.id = $1`,
       [tenant.contractId, vnToday()],

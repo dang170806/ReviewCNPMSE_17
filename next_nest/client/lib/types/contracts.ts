@@ -97,6 +97,7 @@ export function contractDisplayStatus(contract: Pick<Contract, "status" | "cance
 export const CONTRACT_DISPLAY_LABELS: Record<ContractDisplayStatus, string> = {
   UPCOMING: "Sắp hiệu lực",
   ACTIVE: "Đang hiệu lực",
+  EXPIRED: "Quá hạn",
   ENDED: "Đã kết thúc",
   CANCELLED: "Đã hủy",
 }

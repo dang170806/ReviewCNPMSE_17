@@ -39,7 +39,7 @@ type RevenueRow = {
 // Công nợ thuộc hợp đồng, kể cả hợp đồng đã kết thúc; $1 là hôm nay
 const DEBT_SELECT = `
   select c.room_id, r.code as room_code, c.id as contract_id, o.full_name as primary_tenant_name,
-         case when c.ended_on is not null then 'ENDED' when c.start_date > $1::date then 'UPCOMING' else 'ACTIVE' end as contract_status,
+         case when c.ended_on is not null then 'ENDED' when c.start_date > $1::date then 'UPCOMING' when c.end_date < $1::date then 'EXPIRED' else 'ACTIVE' end as contract_status,
          count(*) as unpaid_invoice_count,
          sum(i.balance) as total_balance,
          coalesce(sum(i.balance) filter (where $1::date > i.due_date), 0) as overdue_balance,

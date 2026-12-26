@@ -1,7 +1,8 @@
-// UPCOMING, ACTIVE tính khi đọc theo startDate; ENDED khi đã có endedOn
+// UPCOMING, ACTIVE, EXPIRED tính khi đọc theo startDate/endDate; ENDED khi đã có endedOn
 export enum ContractStatus {
   UPCOMING = 'UPCOMING',
   ACTIVE = 'ACTIVE',
+  EXPIRED = 'EXPIRED',
   ENDED = 'ENDED',
 }
 

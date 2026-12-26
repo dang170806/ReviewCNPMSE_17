@@ -115,6 +115,7 @@ const CONTRACT_SELECT = `
                     where i.contract_id = c.id and p.method = 'DEPOSIT' and p.status <> 'CANCELLED'), 0) as deposit_applied,
          case when c.ended_on is not null then 'ENDED'
               when c.start_date > $1::date then 'UPCOMING'
+              when c.end_date < $1::date then 'EXPIRED'
               else 'ACTIVE' end as status,
          c.created_at
     from public.contracts c
@@ -124,7 +125,8 @@ const CONTRACT_SELECT = `
 const STATUS_FILTERS: Record<ContractStatus, string> = {
   [ContractStatus.ENDED]: 'c.ended_on is not null',
   [ContractStatus.UPCOMING]: 'c.ended_on is null and c.start_date > $1::date',
-  [ContractStatus.ACTIVE]: 'c.ended_on is null and c.start_date <= $1::date',
+  [ContractStatus.ACTIVE]: 'c.ended_on is null and c.start_date <= $1::date and c.end_date >= $1::date',
+  [ContractStatus.EXPIRED]: 'c.ended_on is null and c.start_date <= $1::date and c.end_date < $1::date',
 };
 
 const SORT_FIELDS = {

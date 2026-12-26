@@ -52,13 +52,14 @@ const breadcrumbsFor = (user: User) =>
     : [{ label: "Người thuê" }, { label: "Hợp đồng thuê" }]
 const DEFAULT_PAGE_SIZE = 10
 
-type StatusFilter = "ALL" | "ACTIVE" | "UPCOMING" | "EXPIRING" | "ENDED"
+type StatusFilter = "ALL" | "ACTIVE" | "UPCOMING" | "EXPIRING" | "EXPIRED" | "ENDED"
 
 const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: "ALL", label: "Tất cả hợp đồng" },
   { value: "ACTIVE", label: "Đang hiệu lực" },
   { value: "UPCOMING", label: "Sắp hiệu lực" },
   { value: "EXPIRING", label: `Hết hạn trong ${EXPIRING_SOON_DAYS} ngày` },
+  { value: "EXPIRED", label: "Quá hạn chưa kết thúc" },
   { value: "ENDED", label: "Đã kết thúc, đã hủy" },
 ]
 
@@ -206,7 +207,7 @@ function ContractsContent({ user }: { user: User }) {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <StatCard label="Đang hiệu lực" filter="ACTIVE" tone="text-primary" active={statusFilter === "ACTIVE"} onSelect={selectFilter} />
           <StatCard
             label="Sắp hiệu lực"
@@ -220,6 +221,13 @@ function ContractsContent({ user }: { user: User }) {
             filter="EXPIRING"
             tone="text-amber-700 dark:text-amber-300"
             active={statusFilter === "EXPIRING"}
+            onSelect={selectFilter}
+          />
+          <StatCard
+            label="Quá hạn chưa kết thúc"
+            filter="EXPIRED"
+            tone="text-destructive"
+            active={statusFilter === "EXPIRED"}
             onSelect={selectFilter}
           />
           <StatCard
@@ -336,7 +344,7 @@ function ContractsContent({ user }: { user: User }) {
                 ) : (
                   contracts.map((contract) => {
                     const daysLeft = daysUntil(contract.endDate, today)
-                    const expiringSoon = contract.status === "ACTIVE" && daysLeft <= EXPIRING_SOON_DAYS
+                    const expiringSoon = (contract.status === "ACTIVE" && daysLeft <= EXPIRING_SOON_DAYS) || contract.status === "EXPIRED"
                     const detailHref = `/contracts/${contract.id}`
                     return (
                       <TableRow key={contract.id} className="hover:bg-muted/40">

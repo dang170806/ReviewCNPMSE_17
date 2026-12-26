@@ -31,6 +31,7 @@ interface MockContract {
   contractId: string;
   primaryTenantName: string;
   startDate: string;
+  endDate?: string;
   endedOn: string | null;
   invoices: MockInvoice[];
 }
@@ -235,7 +236,9 @@ describe('US-22: Kế toán xem công nợ theo phòng (AC-22-01 đến AC-22-12
               ? 'ENDED'
               : c.startDate > today
                 ? 'UPCOMING'
-                : 'ACTIVE';
+                : c.endDate && c.endDate < today
+                  ? 'EXPIRED'
+                  : 'ACTIVE';
 
             return {
               room_id: c.roomId,
