@@ -268,23 +268,29 @@ export class OccupantsService {
     return row;
   }
 
-  // Hợp đồng chưa kết thúc của phòng: hiệu lực trước, không có thì sắp hiệu lực
+  // Hợp đồng đang hiệu lực trước, nếu không có thì lấy hợp đồng sắp hiệu lực; bỏ qua hợp đồng quá hạn
   private openContract(manager: EntityManager, roomId: string) {
+    const today = vnToday();
     return selectOne<OpenContract>(
       manager,
       `select id, start_date, end_date from public.contracts
         where room_id = $1 and ended_on is null
-        order by (start_date <= $2::date) desc, start_date
+          and ((start_date <= $2::date and end_date >= $2::date) or start_date > $2::date)
+        order by (start_date <= $2::date) desc,
+                 case when start_date <= $2::date then start_date end desc,
+                 start_date asc
         limit 1`,
-      [roomId, vnToday()],
+      [roomId, today],
     );
   }
 
   private openContractById(manager: EntityManager, roomId: string, contractId: string) {
     return selectOne<OpenContract>(
       manager,
-      `select id, start_date, end_date from public.contracts where id = $1 and room_id = $2 and ended_on is null`,
-      [contractId, roomId],
+      `select id, start_date, end_date from public.contracts
+        where id = $1 and room_id = $2 and ended_on is null
+          and ((start_date <= $3::date and end_date >= $3::date) or start_date > $3::date)`,
+      [contractId, roomId, vnToday()],
     );
   }
 
