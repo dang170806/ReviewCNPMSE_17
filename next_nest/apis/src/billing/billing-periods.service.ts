@@ -48,6 +48,7 @@ const PERIOD_SELECT = `
             select c.room_id from public.contracts c
              where c.ended_on is null
                and c.start_date <= ((bp.period || '-01')::date + interval '1 month' - interval '1 day')::date
+               and c.end_date >= (bp.period || '-01')::date
             union
             select i.room_id from public.invoices i where i.period_id = bp.id
           ) rooms

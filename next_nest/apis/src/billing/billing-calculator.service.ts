@@ -83,8 +83,8 @@ export class BillingCalculatorService {
   constructor(private readonly rentCycles: RentCycleService) {}
 
   /**
-   * Phòng được lập hóa đơn trong kỳ: hợp đồng chưa kết thúc, bắt đầu không sau
-   * ngày cuối kỳ. Phòng có cả hợp đồng cũ chưa thanh lý và hợp đồng mới thì lấy hợp đồng mới.
+   * Phòng được lập hóa đơn trong kỳ: hợp đồng chưa thanh lý và khoảng hợp đồng
+   * giao với tháng thu. Phòng có cả hợp đồng cũ và hợp đồng mới thì lấy hợp đồng mới.
    */
   billableContracts(manager: EntityManager, period: string, roomId?: string) {
     return selectRows<BillableContract>(
@@ -93,7 +93,10 @@ export class BillingCalculatorService {
          select distinct on (c.room_id) x.*
            from (${BILLABLE_SELECT}) x
            join public.contracts c on c.id = x.id
-          where c.ended_on is null and c.start_date <= $1::date ${roomId ? 'and c.room_id = $2' : ''}
+          where c.ended_on is null
+            and c.start_date <= $1::date
+            and c.end_date >= date_trunc('month', $1::date)::date
+            ${roomId ? 'and c.room_id = $2' : ''}
           order by c.room_id, c.start_date desc
        ) b order by b.room_code`,
       roomId ? [lastDayOf(period), roomId] : [lastDayOf(period)],
