@@ -3,7 +3,6 @@ import { Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, EntityManager } from 'typeorm';
 import { DetailCode } from 'src/common/constants/error-codes';
-import { isConstraintError } from 'src/common/database/pg-error.util';
 import { selectOne } from 'src/common/database/query.util';
 import { AppException } from 'src/common/exceptions/app.exception';
 
@@ -58,9 +57,17 @@ export class IdempotencyService {
         return result;
       });
     } catch (error) {
-      if (!isConstraintError(error, 'idempotency_keys_pkey')) throw error;
-      const again = await this.findReplay<T>(options.key, options.userId, requestHash);
-      if (again !== undefined) return again;
+      // Một request đồng thời có thể hoàn tất và lưu khóa sau lần findReplay
+      // ban đầu, trong khi request này đợi khóa nghiệp vụ rồi thất bại trước save.
+      // Đọc lại khóa để trả đúng kết quả đầu tiên (hoặc báo dùng khóa khác nội dung).
+      try {
+        const again = await this.findReplay<T>(options.key, options.userId, requestHash);
+        if (again !== undefined) return again;
+      } catch (replayError) {
+        if (replayError instanceof AppException && replayError.code === 'IDEMPOTENCY_KEY_REUSED') {
+          throw replayError;
+        }
+      }
       throw error;
     }
   }
